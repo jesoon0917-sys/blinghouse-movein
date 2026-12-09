@@ -2005,8 +2005,10 @@
           </div>
 
           <div class="form-group">
-            <label for="hopeDate" class="form-label">희망 날짜 <span style="color:#64748B;font-weight:500;">(선택)</span></label>
-            <input type="date" id="hopeDate" class="form-input">
+            <label class="form-label">희망 날짜 <span class="req">*</span> <small id="calSt" style="color:#64748B;font-weight:500;font-size:12px;"></small></label>
+            <input type="hidden" id="hopeDate">
+            <div id="pickDays"></div>
+            <div id="pickSlots" style="margin-top:6px;"></div>
           </div>
 
           <div class="form-group">
@@ -2104,6 +2106,7 @@
   </div>
 
   <!-- 순수 Vanilla JS 견적 계산 & 인터랙션 로직 -->
+  <script src="https://blinghouse.kr/assets/bh-picker.js"></script>
   <script>
     (function () {
       'use strict';
@@ -2178,6 +2181,9 @@
       const customerPhone = document.getElementById('customerPhone');
       const customerRegion = document.getElementById('customerRegion');
       const hopeDate = document.getElementById('hopeDate');
+      // 날짜 선택기: 오전 9시 시작 고정, 하루 한 집, 일요일 휴무, 구글 캘린더 예약 현황 반영
+      const datePicker = window.BHPicker ? BHPicker.mount({mode:'movein', days:document.getElementById('pickDays'), slots:document.getElementById('pickSlots'), status:document.getElementById('calSt'),
+        onChange:(d)=>{ hopeDate.value = d; formError && formError.classList.remove('is-show'); }}) : null;
       const customerMemo = document.getElementById('customerMemo');
       const privacyAgree = document.getElementById('privacyAgree');
       const formError = document.getElementById('formError');
@@ -2406,9 +2412,15 @@
         const nameVal = customerName.value.trim();
         const phoneVal = customerPhone.value.trim();
         const regionVal = customerRegion.value.trim();
-        const dateVal = hopeDate.value || '상담 후 결정';
+        const dateVal = hopeDate.value ? hopeDate.value.replace(/-/g,'.') + ' 오전 9시 시작' : '';
         const memoVal = customerMemo.value.trim() || '없음';
 
+        if (!dateVal) {
+          formError.textContent = '희망 날짜를 골라 주세요. (회색은 이미 예약된 날이에요)';
+          formError.classList.add('is-show');
+          if (datePicker) datePicker.flag('days');
+          return;
+        }
         if (!nameVal) {
           formError.textContent = '고객 성함을 입력해 주세요.';
           formError.classList.add('is-show');
