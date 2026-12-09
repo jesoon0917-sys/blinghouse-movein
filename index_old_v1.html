@@ -1,0 +1,2606 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>블링하우스(Bling House) | 대표 직접 시공 입주청소 & 가전케어 실시간 견적</title>
+  <meta name="description" content="LG전자 가전세척 협력업체·전 LG전자 세척매니저 장순제 대표가 하청 없이 직접 방문 시공하는 수원·동탄·분당·경기광주 입주청소 전문 블링하우스">
+  <style>
+    /* =========================================
+       1. 기본 리셋 및 디자인 토큰 (순수 CSS)
+       ========================================= */
+    :root {
+      --blue-primary: #0B5ED7;
+      --blue-dark: #1E40AF;
+      --blue-navy: #0F2958;
+      --blue-light: #EFF6FF;
+      --blue-border: #BFDBFE;
+      --orange-cta: #FF6B00;
+      --orange-hover: #E55A00;
+      --naver-green: #03C75A;
+      --naver-dark: #02A84B;
+      --text-main: #1E293B;
+      --text-sub: #475569;
+      --text-muted: #64748B;
+      --bg-outer: #E2E8F0;
+      --bg-white: #FFFFFF;
+      --bg-soft: #F8FAFC;
+      --border-light: #E2E8F0;
+      --danger-bg: #FEF2F2;
+      --danger-border: #FECACA;
+      --danger-text: #B91C1C;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 24px;
+      --shadow-card: 0 8px 24px rgba(15, 41, 88, 0.08);
+      --shadow-cta: 0 8px 18px rgba(255, 107, 0, 0.35);
+      --shadow-sticky: 0 -4px 20px rgba(15, 41, 88, 0.14);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      padding-bottom: 88px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      outline: none;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* 중앙 모바일 퍼스트 컨테이너 */
+    .app-container {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      background-color: var(--bg-white);
+      min-height: 100vh;
+      box-shadow: 0 0 32px rgba(15, 41, 88, 0.12);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* =========================================
+       2. 상단 고정 헤더 & 로고
+       ========================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .logo-img {
+      height: 46px;
+      width: auto;
+      max-width: 190px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo-fallback {
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-fallback.is-visible {
+      display: flex;
+    }
+
+    .logo-emblem {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+    }
+
+    .logo-wordmark {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .logo-en {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--blue-primary);
+    }
+
+    .logo-ko {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--blue-navy);
+      letter-spacing: -0.02em;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-header-call {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--blue-navy);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 9px 12px;
+      border-radius: 11px;
+      transition: background-color 0.15s, transform 0.1s;
+    }
+
+    .btn-header-call:active {
+      transform: scale(0.96);
+      background-color: var(--blue-primary);
+    }
+
+    /* =========================================
+       3. 히어로 영역
+       ========================================= */
+    .hero-section {
+      background: linear-gradient(165deg, #0F2958 0%, #1E40AF 58%, #0B5ED7 100%);
+      color: #FFFFFF;
+      padding: 24px 16px 32px;
+    }
+
+    .hero-logo-box {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .hero-logo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.96);
+      padding: 6px 14px;
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    }
+
+    .hero-logo-img {
+      height: 28px;
+      width: auto;
+      max-width: 150px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .badge-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+    }
+
+    .badge-pill.accent {
+      background: var(--orange-cta);
+      border-color: transparent;
+    }
+
+    .hero-title {
+      text-align: center;
+      font-size: 25px;
+      font-weight: 900;
+      line-height: 1.32;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .hero-title .highlight {
+      color: #FFE066;
+    }
+
+    .hero-sub {
+      text-align: center;
+      font-size: 13px;
+      color: #DBEAFE;
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    /* =========================================
+       4. 실시간 견적 계산기 카드
+       ========================================= */
+    .calc-card {
+      background: var(--bg-white);
+      color: var(--text-main);
+      border-radius: var(--radius-xl);
+      padding: 20px 16px;
+      box-shadow: 0 14px 36px rgba(15, 41, 88, 0.22);
+    }
+
+    .calc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .calc-header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tag-10sec {
+      background: var(--orange-cta);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    .calc-title {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--blue-navy);
+    }
+
+    .tag-basis {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--blue-primary);
+      background: var(--blue-light);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .step-block {
+      margin-bottom: 20px;
+    }
+
+    .step-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--blue-navy);
+      margin-bottom: 10px;
+    }
+
+    .step-label .sub-note {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--blue-primary);
+    }
+
+    /* ① 주거 형태 선택 */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .choice-btn {
+      padding: 13px 8px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-light);
+      background: var(--bg-white);
+      color: var(--text-sub);
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .choice-btn.active {
+      border: 2px solid var(--blue-primary);
+      background: var(--blue-light);
+      color: var(--blue-navy);
+      font-weight: 900;
+      box-shadow: 0 2px 8px rgba(11, 94, 215, 0.14);
+    }
+
+    .choice-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* ② 분양평수 선택 박스 */
+    .soft-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+    }
+
+    .pyeong-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stepper-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-step {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      color: var(--blue-navy);
+      font-size: 20px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.12s;
+    }
+
+    .btn-step:active {
+      transform: scale(0.92);
+      border-color: var(--blue-primary);
+      background: var(--blue-light);
+    }
+
+    .pyeong-readout {
+      min-width: 72px;
+      text-align: center;
+      background: #FFFFFF;
+      border: 2px solid var(--blue-primary);
+      border-radius: 12px;
+      padding: 6px 10px;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--blue-navy);
+    }
+
+    .pyeong-readout span.unit {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-left: 2px;
+    }
+
+    /* 커스텀 슬라이더 */
+    .slider-wrap {
+      padding: 6px 0 4px;
+    }
+
+    input[type="range"].pyeong-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: #CBD5E1;
+      cursor: pointer;
+      touch-action: pan-y;
+    }
+
+    input[type="range"].pyeong-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--blue-primary);
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 3px 10px rgba(11, 94, 215, 0.45);
+      cursor: pointer;
+    }
+
+    input[type="range"].pyeong-slider::-moz-range-thumb {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--blue-primary);
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 3px 10px rgba(11, 94, 215, 0.45);
+      cursor: pointer;
+    }
+
+    .slider-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .quick-pyeong-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .btn-quick {
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--text-sub);
+      font-size: 12px;
+      font-weight: 700;
+      transition: all 0.12s;
+    }
+
+    .btn-quick.active {
+      border-color: var(--blue-primary);
+      background: var(--blue-light);
+      color: var(--blue-navy);
+      font-weight: 900;
+    }
+
+    .min-price-badge {
+      margin-top: 12px;
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 9px 12px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .min-price-badge.active-highlight {
+      background: #FEE2E2;
+      border-color: #F87171;
+    }
+
+    /* ③ 엘리베이터 유무 & 양중비 */
+    .elev-card {
+      padding: 12px 10px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-light);
+      background: #FFFFFF;
+      text-align: center;
+      transition: all 0.15s;
+    }
+
+    .elev-card strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .elev-card span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .elev-card.active {
+      border: 2px solid var(--blue-primary);
+      background: var(--blue-light);
+    }
+
+    .elev-card.active strong {
+      color: var(--blue-navy);
+    }
+
+    .floor-panel {
+      margin-top: 10px;
+      background: #FFFBEB;
+      border: 1.5px solid #FDE68A;
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: none;
+      animation: fadeSlide 0.2s ease;
+    }
+
+    .floor-panel.is-open {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .floor-control-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .floor-fee-tag {
+      display: inline-block;
+      background: var(--orange-cta);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-top: 4px;
+    }
+
+    .floor-fee-tag.free {
+      background: #10B981;
+    }
+
+    .floor-notice {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #92400E;
+      line-height: 1.45;
+    }
+
+    /* ④ 공간 구조 체크 */
+    .room-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .room-counter-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .room-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .mini-stepper {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-mini {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      color: var(--blue-navy);
+      font-size: 16px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-mini:active {
+      background: var(--blue-light);
+      border-color: var(--blue-primary);
+    }
+
+    .mini-val {
+      min-width: 18px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--blue-primary);
+    }
+
+    .extra-struct-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .struct-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-light);
+      background: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+      transition: all 0.12s;
+    }
+
+    .struct-chip.active {
+      border-color: var(--blue-primary);
+      background: var(--blue-light);
+      color: var(--blue-navy);
+      font-weight: 800;
+    }
+
+    /* ⑤ 선택 옵션 구분선 & 가전 분해세척 박스 */
+    .option-divider {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 26px 0 20px;
+    }
+
+    .option-divider::before {
+      content: "";
+      width: 100%;
+      border-top: 2px dashed #60A5FA;
+    }
+
+    .option-divider-badge {
+      position: absolute;
+      background: var(--blue-navy);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(15, 41, 88, 0.2);
+    }
+
+    .appliance-box {
+      background: var(--blue-light);
+      border: 2px dashed #60A5FA;
+      border-radius: var(--radius-lg);
+      padding: 15px 13px;
+      margin-bottom: 20px;
+    }
+
+    .appliance-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .appliance-tag {
+      background: var(--blue-primary);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .appliance-sub {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--blue-dark);
+    }
+
+    .appliance-desc {
+      font-size: 12px;
+      color: var(--text-sub);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #DBEAFE;
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .appliance-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .appliance-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 12px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: var(--radius-md);
+      text-align: left;
+      transition: all 0.14s;
+    }
+
+    .appliance-item.selected {
+      border: 2px solid var(--blue-primary);
+      background: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(11, 94, 215, 0.14);
+    }
+
+    .appliance-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .check-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #CBD5E1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 900;
+      flex-shrink: 0;
+      transition: all 0.14s;
+    }
+
+    .appliance-item.selected .check-dot {
+      background: var(--blue-primary);
+      border-color: var(--blue-primary);
+    }
+
+    .appliance-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .appliance-price {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--blue-navy);
+      white-space: nowrap;
+    }
+
+
+    /* 가전 동시 할인 · 대수 선택 */
+    .deal-banner{margin:10px 0 12px;background:linear-gradient(90deg,#FF6B00,#FF3D3D);color:#fff;border-radius:14px;padding:12px 14px;font-size:15px;font-weight:800;line-height:1.4}
+    .deal-banner b{font-size:18px;color:#FFE066}
+    .deal-banner small{display:block;font-size:12px;font-weight:700;opacity:.95;margin-top:3px}
+    .ap-row{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #E2E8F0;border-radius:14px;padding:11px 12px}
+    .ap-row.on{border-color:#2563EB;background:#EFF5FF}
+    .ap-row .ap-tx{flex:1;min-width:0}
+    .ap-row .ap-tx b{display:block;font-size:14.5px;color:#0F172A}
+    .ap-row .ap-tx span{font-size:13px;font-weight:800;color:#2563EB}
+    .ap-step{display:flex;align-items:center;gap:6px}
+    .ap-step button{width:34px;height:34px;border-radius:10px;border:1.5px solid #CBD5E1;background:#fff;font-size:18px;font-weight:800;color:#0F2958;cursor:pointer}
+    .ap-step button:disabled{opacity:.35;cursor:default}
+    .ap-step em{font-style:normal;min-width:20px;text-align:center;font-weight:900;font-size:16px}
+    .r-val.disc{color:#FF3D3D;font-weight:900}
+    .appliance-notice {
+      margin-top: 12px;
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #92400E;
+      line-height: 1.45;
+    }
+
+    /* 실시간 견적 요약서 */
+    .receipt-box {
+      background: linear-gradient(155deg, #0F2958 0%, #1E40AF 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 12.5px;
+      padding-bottom: 9px;
+      margin-bottom: 9px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .receipt-row .r-label {
+      color: #BFDBFE;
+      font-weight: 600;
+    }
+
+    .receipt-row .r-val {
+      color: #FFFFFF;
+      font-weight: 800;
+      text-align: right;
+    }
+
+    .receipt-struct {
+      font-size: 11.5px;
+      color: #E0F2FE;
+      line-height: 1.45;
+    }
+
+    .receipt-total-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-top: 4px;
+    }
+
+    .receipt-total-label {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .receipt-total-price {
+      font-size: 26px;
+      font-weight: 900;
+      color: #FFE066;
+      letter-spacing: -0.02em;
+    }
+
+    .receipt-total-price span {
+      font-size: 15px;
+      color: #FFFFFF;
+      margin-left: 2px;
+    }
+
+    .btn-primary-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: var(--orange-cta);
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 900;
+      padding: 16px;
+      border-radius: 16px;
+      box-shadow: var(--shadow-cta);
+      transition: background-color 0.15s, transform 0.1s;
+    }
+
+    .btn-primary-cta:active {
+      background: var(--orange-hover);
+      transform: scale(0.98);
+    }
+
+    /* =========================================
+       5. 신뢰 섹션 & 네이버 블로그 배너
+       ========================================= */
+    .section-pad {
+      padding: 28px 16px;
+    }
+
+    .section-soft {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .profile-card {
+      background: var(--blue-light);
+      border: 1px solid var(--blue-border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .profile-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--blue-navy);
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .profile-info h3 {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--blue-navy);
+      margin-bottom: 4px;
+    }
+
+    .profile-info p {
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
+
+    .naver-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+      border: 2px solid var(--naver-green);
+      border-radius: var(--radius-lg);
+      padding: 15px 14px;
+      transition: transform 0.12s;
+    }
+
+    .naver-banner:active {
+      transform: scale(0.99);
+    }
+
+    .naver-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .naver-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--naver-green);
+      color: #FFFFFF;
+      font-size: 20px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .naver-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #047857;
+      background: #FFFFFF;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .naver-title {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #064E3B;
+      line-height: 1.35;
+    }
+
+    .naver-btn {
+      background: var(--naver-green);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 9px 12px;
+      border-radius: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sec-head {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .sec-eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--blue-primary);
+      letter-spacing: 0.08em;
+    }
+
+    .sec-title {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--blue-navy);
+      margin-top: 4px;
+    }
+
+    .trust-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .trust-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .trust-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--blue-primary);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .trust-card h4 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--blue-navy);
+      margin-bottom: 3px;
+    }
+
+    .trust-card p {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      line-height: 1.48;
+    }
+
+    /* =========================================
+       6. 간편 예약·상담 신청 폼
+       ========================================= */
+    .form-card {
+      background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 30%);
+      border: 2px solid var(--blue-border);
+      border-radius: var(--radius-xl);
+      padding: 22px 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .linked-summary {
+      background: #FFFFFF;
+      border: 1.5px solid var(--blue-border);
+      border-radius: var(--radius-md);
+      padding: 13px;
+      margin-bottom: 16px;
+      font-size: 12.5px;
+    }
+
+    .linked-summary-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border-light);
+      font-weight: 800;
+      color: var(--blue-primary);
+    }
+
+    .linked-summary-head a {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-decoration: underline;
+    }
+
+    .linked-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 5px;
+    }
+
+    .linked-row span:first-child {
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .linked-row span:last-child {
+      color: var(--text-main);
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .linked-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      margin-top: 8px;
+      border-top: 1px solid var(--border-light);
+      font-weight: 900;
+    }
+
+    .linked-total .price {
+      font-size: 17px;
+      color: var(--orange-cta);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .req {
+      color: var(--orange-cta);
+    }
+
+    .form-input, .form-textarea {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      font-size: 14px;
+      color: var(--text-main);
+      transition: border-color 0.15s;
+    }
+
+    .form-input:focus, .form-textarea:focus {
+      border-color: var(--blue-primary);
+      box-shadow: 0 0 0 3px rgba(11, 94, 215, 0.12);
+    }
+
+    .form-textarea {
+      resize: none;
+    }
+
+    .privacy-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+
+    .privacy-box input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--blue-primary);
+      flex-shrink: 0;
+    }
+
+    .privacy-text {
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.45;
+    }
+
+    .form-error {
+      display: none;
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 11px 13px;
+      border-radius: 11px;
+      margin-bottom: 14px;
+    }
+
+    .form-error.is-show {
+      display: block;
+    }
+
+    .sub-cta-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-sub-dark, .btn-sub-light {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 13px 10px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .btn-sub-dark {
+      background: var(--blue-navy);
+      color: #FFFFFF;
+    }
+
+    .btn-sub-light {
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      color: var(--text-main);
+    }
+
+    /* =========================================
+       7. 푸터
+       ========================================= */
+    .site-footer {
+      background: #0F172A;
+      color: #94A3B8;
+      padding: 28px 18px 34px;
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .footer-naver-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #1E293B;
+      border: 1.5px solid var(--naver-green);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 20px;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 12.5px;
+    }
+
+    .footer-naver-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-n-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--naver-green);
+      color: #FFFFFF;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #1E293B;
+    }
+
+    .footer-brand strong {
+      color: #FFFFFF;
+      font-size: 15px;
+    }
+
+    .footer-home-btn {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #60A5FA;
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    .footer-info li {
+      list-style: none;
+      margin-bottom: 3px;
+    }
+
+    .footer-info strong {
+      color: #CBD5E1;
+    }
+
+    /* =========================================
+       8. 하단 고정(Sticky) 바
+       ========================================= */
+    .sticky-bar-wrap {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .sticky-bar {
+      width: 100%;
+      max-width: 540px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sticky);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .sticky-price-area {
+      min-width: 0;
+      padding-left: 2px;
+    }
+
+    .sticky-sub {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sticky-total {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--blue-navy);
+      line-height: 1.2;
+    }
+
+    .sticky-total span {
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .sticky-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-sticky-call {
+      background: var(--blue-navy);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 12px 13px;
+      border-radius: 12px;
+    }
+
+    .btn-sticky-go {
+      background: var(--orange-cta);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 12px 15px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(255, 107, 0, 0.3);
+    }
+
+    /* =========================================
+       9. 신청 완료 요약 모달
+       ========================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #FFFFFF;
+      border-radius: var(--radius-xl);
+      padding: 22px 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-check-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #DCFCE7;
+      color: #16A34A;
+      font-size: 26px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px;
+    }
+
+    .modal-title {
+      text-align: center;
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--blue-navy);
+    }
+
+    .modal-sub {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin: 4px 0 16px;
+    }
+
+    .modal-summary {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      font-size: 12.5px;
+      margin-bottom: 14px;
+    }
+
+    .modal-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 7px;
+    }
+
+    .modal-row .m-k {
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .modal-row .m-v {
+      color: var(--text-main);
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .modal-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 9px;
+      margin-top: 9px;
+      border-top: 1px solid #CBD5E1;
+      font-weight: 900;
+    }
+
+    .modal-total-row .m-price {
+      font-size: 19px;
+      color: var(--orange-cta);
+    }
+
+    .copy-feedback {
+      display: none;
+      text-align: center;
+      background: #ECFDF5;
+      border: 1px solid #6EE7B7;
+      color: #047857;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 9px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .copy-feedback.is-show {
+      display: block;
+    }
+
+    .btn-copy-quote {
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      background: var(--blue-light);
+      border: 1.5px solid var(--blue-border);
+      color: var(--blue-navy);
+      font-size: 13.5px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .modal-close-btn {
+      width: 100%;
+      padding: 11px;
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- 1. 상단 고정 헤더 (블링하우스 로고 + 전화 버튼) -->
+    <header class="site-header">
+      <a href="https://blinghouse.kr/" class="logo-wrap" aria-label="블링하우스 홈">
+        <!-- 실제 로고 이미지 파일이 같은 폴더에 있으면 자동 로드, 없으면 SVG 엠블럼 폴백 노출 -->
+        <img src="blinghouse_logo.png" alt="블링하우스 로고" class="logo-img"
+             onerror="this.style.display='none'; document.getElementById('headerLogoFallback').classList.add('is-visible');">
+        <div id="headerLogoFallback" class="logo-fallback">
+          <svg class="logo-emblem" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="48" height="48" rx="13" fill="url(#bhGrad1)"/>
+            <path d="M11 24.5L24 13L37 24.5" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M15.5 23V35H32.5V23" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M24 19L25.6 22.8L29.5 24.4L25.6 26L24 29.8L22.4 26L18.5 24.4L22.4 22.8L24 19Z" fill="#FFE066"/>
+            <circle cx="35.5" cy="12.5" r="2.2" fill="#7DD3FC"/>
+            <defs>
+              <linearGradient id="bhGrad1" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0F2958"/>
+                <stop offset="1" stop-color="#0B5ED7"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="logo-wordmark">
+            <span class="logo-en">BLING HOUSE</span>
+            <span class="logo-ko">블링하우스</span>
+          </div>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <a href="tel:010-8293-4151" class="btn-header-call">
+          <span>📞</span>
+          <span>010-8293-4151</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- 2. 히어로 영역 & 실시간 견적 계산기 -->
+    <section class="hero-section">
+      <!-- 히어로 상단 로고 배지 -->
+      <div class="hero-logo-box">
+        <div class="hero-logo-pill">
+          <img src="blinghouse_logo.png" alt="블링하우스" class="hero-logo-img"
+               onerror="this.style.display='none'; document.getElementById('heroLogoFallback').classList.add('is-visible');">
+          <div id="heroLogoFallback" class="logo-fallback">
+            <svg width="24" height="24" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="48" height="48" rx="12" fill="#0B5ED7"/>
+              <path d="M11 24.5L24 13L37 24.5" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M16 23.5V35H32V23.5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M24 19.5L25.5 23L29 24.5L25.5 26L24 29.5L22.5 26L19 24.5L22.5 23L24 19.5Z" fill="#FFE066"/>
+            </svg>
+            <span style="font-size:13px;font-weight:900;color:#0F2958;letter-spacing:-0.02em;">BLING HOUSE 블링하우스</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-badges">
+        <span class="badge-pill">✓ 하청 없는 장순제 대표 직접 시공</span>
+        <span class="badge-pill accent">수원 · 동탄 · 분당 · 경기광주</span>
+      </div>
+
+      <h1 class="hero-title">
+        하청 없이 <span class="highlight">대표가 직접</span> 닦는<br>
+        프리미엄 입주청소 &amp; 가전케어
+      </h1>
+      <p class="hero-sub">
+        LG전자 가전세척 협력업체 · 전 LG전자 세척매니저 직접 방문<br>
+        분양평수 12평 이하 기본 180,000원 · 1평 추가마다 +12,000원 투명 정찰제
+      </p>
+
+      <!-- 실시간 견적 계산기 카드 -->
+        <!-- ⓪ 예약 정보 (상단 배치) -->
+        <div id="bookingTop" class="calc-card" style="margin-bottom:16px;border:2px solid #2563EB;">
+          <div class="step-label" style="margin-bottom:12px;">
+            <span style="font-size:17px;font-weight:900;color:#0F2958;">📋 고객 정보 먼저 적어 주세요</span>
+            <span class="sub-note"><span class="req">*</span> 필수 입력</span>
+          </div>
+          <div class="form-group">
+            <label for="customerName" class="form-label">고객 성함 <span class="req">*</span></label>
+            <input type="text" id="customerName" class="form-input" placeholder="예: 홍길동" required>
+          </div>
+
+          <div class="form-group">
+            <label for="customerPhone" class="form-label">연락처 <span style="color:#64748B;font-weight:500;font-size:12px;">(선택 · 대표가 연락드릴 번호)</span></label>
+            <input type="tel" id="customerPhone" class="form-input" placeholder="010-0000-0000" maxlength="13">
+          </div>
+
+          <div class="form-group">
+            <label for="customerRegion" class="form-label">지역 / 아파트명 <span class="req">*</span></label>
+            <input type="text" id="customerRegion" class="form-input" placeholder="예: 수원 장안구 OO아파트" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">희망 날짜 <span class="req">*</span> <small id="calSt" style="color:#64748B;font-weight:500;font-size:12px;"></small></label>
+            <input type="hidden" id="hopeDate">
+            <div id="pickDays"></div>
+            <div id="pickSlots" style="margin-top:6px;"></div>
+          </div>
+
+        </div>
+
+      <div id="calculator" class="calc-card">
+        <div class="calc-header">
+          <div class="calc-header-left">
+            <span class="tag-10sec">10초</span>
+            <h2 class="calc-title">실시간 예상 견적 계산기</h2>
+          </div>
+          <span class="tag-basis">분양평수 기준</span>
+        </div>
+
+        <!-- ① 주거 형태 선택 (청소유형 완전 삭제, 주거 형태만 선택) -->
+        <div class="step-block">
+          <div class="step-label">
+            <span>1. 주거 형태 선택</span>
+            <span class="sub-note">필수 선택</span>
+          </div>
+          <div class="grid-3" id="houseTypeGroup">
+            <button type="button" class="choice-btn active" data-house="아파트">아파트</button>
+            <button type="button" class="choice-btn" data-house="오피스텔">오피스텔</button>
+            <button type="button" class="choice-btn" data-house="빌라·주택">빌라·주택</button>
+          </div>
+        </div>
+
+        <!-- ② 분양평수 선택 (12평 이하 기본 180,000원, 초과 1평당 +12,000원) -->
+        <div class="step-block">
+          <div class="step-label">
+            <span>2. 분양평수 선택</span>
+            <span class="sub-note">12평 초과 1평마다 +12,000원</span>
+          </div>
+          <div class="soft-box">
+            <div class="pyeong-top">
+              <div>
+                <div style="font-size:12px;font-weight:800;color:#334155;">공급(분양) 면적 기준</div>
+                <div style="font-size:11px;color:#64748B;">10평 ~ 60평 조절 가능</div>
+              </div>
+              <div class="stepper-group">
+                <button type="button" class="btn-step" id="minusPyeongBtn" aria-label="평수 1평 감소">−</button>
+                <div class="pyeong-readout"><span id="pyeongDisplay">24</span><span class="unit">평</span></div>
+                <button type="button" class="btn-step" id="plusPyeongBtn" aria-label="평수 1평 증가">+</button>
+              </div>
+            </div>
+
+            <div class="slider-wrap">
+              <input type="range" id="pyeongSlider" class="pyeong-slider" min="10" max="60" step="1" value="24" aria-label="분양평수 슬라이더">
+              <div class="slider-ticks">
+                <span>10평</span>
+                <span>24평</span>
+                <span>34평</span>
+                <span>45평</span>
+                <span>60평</span>
+              </div>
+            </div>
+
+            <div class="quick-pyeong-wrap" id="quickPyeongGroup">
+              <button type="button" class="btn-quick" data-pyeong="12">12평 이하(기본 18만)</button>
+              <button type="button" class="btn-quick active" data-pyeong="24">24평</button>
+              <button type="button" class="btn-quick" data-pyeong="32">32평</button>
+              <button type="button" class="btn-quick" data-pyeong="34">34평</button>
+              <button type="button" class="btn-quick" data-pyeong="42">42평</button>
+            </div>
+
+            <div id="minPriceBadge" class="min-price-badge">
+              <span>ⓘ</span>
+              <span id="minPriceBadgeText">※ 12평 이하 기본요금 180,000원 · 12평 초과 1평마다 +12,000원</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ③ 엘리베이터 유무 & 양중비 자동 계산 -->
+        <div class="step-block">
+          <div class="step-label">
+            <span>3. 엘리베이터 유무</span>
+            <span class="sub-note">3층 이상 양중비 자동 계산</span>
+          </div>
+          <div class="grid-2" id="elevatorGroup">
+            <button type="button" class="elev-card active" data-elev="yes">
+              <strong>엘리베이터 있음</strong>
+              <span>추가비용 없음</span>
+            </button>
+            <button type="button" class="elev-card" data-elev="no">
+              <strong>엘리베이터 없음</strong>
+              <span>3층 이상 양중비 발생</span>
+            </button>
+          </div>
+
+          <!-- 엘리베이터 없음 선택 시 열리는 작업 층수 선택 영역 -->
+          <div id="floorPanel" class="floor-panel">
+            <div class="floor-control-row">
+              <div>
+                <div style="font-size:13px;font-weight:800;color:#0F2958;">작업 층수 선택 (1층 ~ 10층)</div>
+                <span id="floorFeeTag" class="floor-fee-tag">양중비 +10,000원</span>
+              </div>
+              <div class="stepper-group">
+                <button type="button" class="btn-step" id="minusFloorBtn" aria-label="층수 감소">−</button>
+                <div class="pyeong-readout" style="min-width:66px;"><span id="floorDisplay">3</span><span class="unit">층</span></div>
+                <button type="button" class="btn-step" id="plusFloorBtn" aria-label="층수 증가">+</button>
+              </div>
+            </div>
+            <p class="floor-notice">
+              ※ 엘리베이터 없는 현장 3층 이상부터 양중비 추가 (3층 1만 원 / 4층 2만 원 / 층당 +1만 원)
+            </p>
+          </div>
+        </div>
+
+        <!-- ④ 공간 구조 체크 (방, 화장실, 베란다, 다용도실 + 추가 구조) -->
+        <div class="step-block">
+          <div class="step-label">
+            <span>4. 공간 구조 체크</span>
+            <span class="sub-note">정확한 현장 파악용</span>
+          </div>
+
+          <div class="room-grid">
+            <div class="room-counter-card">
+              <span class="room-name">방</span>
+              <div class="mini-stepper">
+                <button type="button" class="btn-mini room-btn" data-room="rooms" data-delta="-1" aria-label="방 감소">−</button>
+                <span class="mini-val" id="val-rooms">3</span>
+                <button type="button" class="btn-mini room-btn" data-room="rooms" data-delta="1" aria-label="방 증가">+</button>
+              </div>
+            </div>
+            <div class="room-counter-card">
+              <span class="room-name">화장실</span>
+              <div class="mini-stepper">
+                <button type="button" class="btn-mini room-btn" data-room="baths" data-delta="-1" aria-label="화장실 감소">−</button>
+                <span class="mini-val" id="val-baths">2</span>
+                <button type="button" class="btn-mini room-btn" data-room="baths" data-delta="1" aria-label="화장실 증가">+</button>
+              </div>
+            </div>
+            <div class="room-counter-card">
+              <span class="room-name">베란다</span>
+              <div class="mini-stepper">
+                <button type="button" class="btn-mini room-btn" data-room="verandas" data-delta="-1" aria-label="베란다 감소">−</button>
+                <span class="mini-val" id="val-verandas">1</span>
+                <button type="button" class="btn-mini room-btn" data-room="verandas" data-delta="1" aria-label="베란다 증가">+</button>
+              </div>
+            </div>
+            <div class="room-counter-card">
+              <span class="room-name">다용도실</span>
+              <div class="mini-stepper">
+                <button type="button" class="btn-mini room-btn" data-room="utility" data-delta="-1" aria-label="다용도실 감소">−</button>
+                <span class="mini-val" id="val-utility">1</span>
+                <button type="button" class="btn-mini room-btn" data-room="utility" data-delta="1" aria-label="다용도실 증가">+</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ⑤ 가전 분해세척 [선택 옵션] 구분선 및 별도 박스 -->
+        <div class="option-divider">
+          <span class="option-divider-badge">▼ 아래부터는 [선택 옵션] 사항입니다 ▼</span>
+        </div>
+
+        <div class="appliance-box" style="margin-bottom:14px;">
+          <div class="appliance-box-head">
+            <span class="appliance-tag" style="background:#FF6B00;">[선택 옵션] 추가 작업 (추가금 발생)</span>
+            <span class="appliance-sub">현장 확인 후 금액 안내</span>
+          </div>
+          <p class="appliance-desc">필요하신 작업만 눌러 주세요. 사진·현장 확인 후 <strong>추가 금액을 먼저 안내드리고</strong> 진행해요. (예상 금액에는 포함되지 않아요)</p>
+          <div class="extra-struct-grid" id="paidOptGroup">
+            <button type="button" class="struct-chip" data-paid="복층 구조">+ 복층 구조</button>
+            <button type="button" class="struct-chip" data-paid="추가 붙박이장">+ 추가 붙박이장</button>
+            <button type="button" class="struct-chip" data-paid="통베란다">+ 통베란다</button>
+            <button type="button" class="struct-chip" data-paid="깊은 곰팡이 제거">+ 깊은 곰팡이 제거</button>
+            <button type="button" class="struct-chip" data-paid="프리미엄 컬비">+ 프리미엄 컬비</button>
+          </div>
+        </div>
+        <div class="appliance-box">
+          <div class="appliance-box-head">
+            <span class="appliance-tag">[선택 옵션] 가전 분해세척 추가</span>
+            <span class="appliance-sub">입주청소만 단독 예약 가능</span>
+          </div>
+          <p class="appliance-desc">
+            가전 세척이 필요 없으시면 선택하지 않고 바로 예약하실 수 있습니다. 함께 신청 시 <strong>LG전자 가전세척 협력업체</strong>가 당일 원스톱으로 분해세척합니다.
+          </p>
+
+          <div class="deal-banner">🔥 입주청소와 함께하면 <b>파격할인가</b><small>1대째 1만원 · 2대째 2만원 · 3대째부터 대당 3만원 할인 (3대 6만원, 4대 9만원…)</small></div>
+          <div class="appliance-list" id="applianceList"></div>
+          <div class="appliance-notice">
+            ※ 2단 적재·워시타워, 2in1 에어컨은 사진 확인 후 별도 안내드려요. 할인은 대수(같은 제품 여러 대 포함) 기준으로 자동 계산돼요.
+          </div>
+        </div>
+
+        <!-- 실시간 견적 요약서 -->
+        <div class="receipt-box">
+          <div class="receipt-row">
+            <span class="r-label" id="receiptBaseLabel">기본 입주청소 (아파트 · 분양 24평)</span>
+            <span class="r-val" id="receiptBasePrice">324,000원</span>
+          </div>
+          <div class="receipt-row">
+            <span class="r-label" id="receiptElevLabel">양중비 (엘리베이터 있음)</span>
+            <span class="r-val" id="receiptElevPrice">0원</span>
+          </div>
+          <div class="receipt-row">
+            <span class="r-label">공간 구조</span>
+            <span class="r-val receipt-struct" id="receiptStructText">방 3 · 화장실 2 · 베란다 1 · 다용도실 1</span>
+          </div>
+          <div class="receipt-row">
+            <span class="r-label">추가 작업 옵션</span>
+            <span class="r-val receipt-struct" id="receiptPaidText">없음</span>
+          </div>
+          <div class="receipt-row">
+            <span class="r-label">가전 분해세척 [선택 옵션]</span>
+            <span class="r-val" id="receiptOptPrice">0원</span>
+          </div>
+          <div class="receipt-row" id="receiptDiscRow" style="display:none;">
+            <span class="r-label">🔥 입주+가전 파격할인가</span>
+            <span class="r-val disc" id="receiptDiscPrice">0원</span>
+          </div>
+          <div class="receipt-total-row">
+            <span class="receipt-total-label">최종 예상 견적 금액</span>
+            <div class="receipt-total-price"><span id="receiptTotalPrice" style="font-size:26px;color:#FFE066;margin:0;">324,000</span><span>원</span></div>
+          </div>
+        </div>
+
+        <a href="#bookingSection" class="btn-primary-cta">
+          <span>이 견적으로 무료 예약·상담 신청하기</span>
+          <span>↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. 장순제 대표 프로필 & 네이버 블로그 작업사례 배너 -->
+    <section class="section-pad">
+      <div class="profile-card">
+        <div class="profile-badge">
+          <span style="font-size:18px;margin-bottom:2px;">🛡️</span>
+          <span>직접시공</span>
+        </div>
+        <div class="profile-info">
+          <h3>장순제 대표 직접 방문·시공</h3>
+          <p>
+            <strong>LG전자 가전세척 협력업체</strong> · 전 LG전자 세척매니저 · 승강기 유지보수 14년 경력 · 소방안전관리자 2급 보유
+          </p>
+        </div>
+      </div>
+
+      <!-- 네이버 블로그 작업사례 확인 배너 -->
+      <a href="https://blog.naver.com/jesoon0917" target="_blank" rel="noopener noreferrer" class="naver-banner">
+        <div class="naver-left">
+          <div class="naver-icon">N</div>
+          <div>
+            <span class="naver-tag">블링하우스 공식 블로그</span>
+            <div class="naver-title">실제 현장 Before &amp; After<br>작업사례 확인하세요!</div>
+          </div>
+        </div>
+        <span class="naver-btn">보러가기 ↗</span>
+      </a>
+    </section>
+
+    <!-- 4. 블링하우스 4대 차별점 -->
+    <section class="section-pad section-soft">
+      <div class="sec-head">
+        <span class="sec-eyebrow">WHY BLING HOUSE</span>
+        <h2 class="sec-title">블링하우스가 선택받는 4가지 이유</h2>
+      </div>
+      <div class="trust-list">
+        <div class="trust-card">
+          <div class="trust-num">01</div>
+          <div>
+            <h4>하청·외주 없는 장순제 대표 직접 시공</h4>
+            <p>상담한 대표가 직접 현장에 방문해 책임 시공하며, 전·중·후 작업 사진을 투명하게 공유해 드립니다.</p>
+          </div>
+        </div>
+        <div class="trust-card">
+          <div class="trust-num">02</div>
+          <div>
+            <h4>투명한 분양평수 정찰제 &amp; 12평 이하 18만 원</h4>
+            <p>12평 이하 기본 18만 원, 12평 초과 1평마다 12,000원씩 더하는 정찰제를 지키며, 양중비 등 추가 요소도 사전에 투명하게 안내합니다.</p>
+          </div>
+        </div>
+        <div class="trust-card">
+          <div class="trust-num">03</div>
+          <div>
+            <h4>LG전자 협력업체 수준의 가전 분해세척</h4>
+            <p>전 LG전자 세척매니저의 전문 기술력으로 입주청소 당일 세탁기·에어컨 분해세척까지 원스톱 시공합니다.</p>
+          </div>
+        </div>
+        <div class="trust-card">
+          <div class="trust-num">04</div>
+          <div>
+            <h4>승강기 유지보수 14년 경력의 꼼꼼한 기술력</h4>
+            <p>기계·설비 전문가의 섬세함으로 창틀, 배수구, 후드, 수납장 탈거 등 보이지 않는 곳까지 완벽히 케어합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 간편 예약·상담 신청 폼 -->
+    <section id="bookingSection" class="section-pad">
+      <div class="form-card">
+        <div class="sec-head" style="margin-bottom:16px;">
+          <span class="sec-eyebrow" style="color:#FF6B00;">장순제 대표 직통 접수</span>
+          <h2 class="sec-title">간편 예약 및 무료 상담 신청</h2>
+        </div>
+
+        <form id="bookingForm" novalidate>
+          <!-- 계산기 자동 연동 요약 -->
+          <div class="linked-summary">
+            <div class="linked-summary-head">
+              <span>📋 선택된 견적 내역 (자동 연동)</span>
+              <a href="#calculator">수정하기</a>
+            </div>
+            <div class="linked-row">
+              <span>기본 청소</span>
+              <span id="formBaseText">아파트 · 분양 24평</span>
+            </div>
+            <div class="linked-row">
+              <span>엘리베이터/양중비</span>
+              <span id="formElevText">있음 (0원)</span>
+            </div>
+            <div class="linked-row">
+              <span>공간 구조</span>
+              <span id="formStructText">방 3 · 화장실 2 · 베란다 1 · 다용도실 1</span>
+            </div>
+            <div class="linked-row">
+              <span>추가 작업 옵션</span>
+              <span id="formPaidText">없음</span>
+            </div>
+            <div class="linked-row">
+              <span>가전 선택 옵션</span>
+              <span id="formOptText">선택 안 함 (0원)</span>
+            </div>
+            <div class="linked-row" id="formDiscRow" style="display:none;">
+              <span>입주+가전 파격할인</span>
+              <span id="formDiscText" style="color:#FF3D3D;font-weight:800;">0원</span>
+            </div>
+            <div class="linked-total">
+              <span>최종 예상 견적</span>
+              <span class="price" id="formTotalText">324,000원</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="customerMemo" class="form-label">요청사항 <span style="color:#64748B;font-weight:500;">(선택)</span></label>
+            <textarea id="customerMemo" class="form-textarea" rows="2" placeholder="예: 워시타워/스탠드 에어컨 문의, 신축·구축 여부 등"></textarea>
+          </div>
+
+          <label class="privacy-box">
+            <input type="checkbox" id="privacyAgree" checked>
+            <span class="privacy-text">
+              <strong>[필수] 개인정보 수집·이용 동의</strong><br>
+              견적 상담 및 예약 확인을 위해 성함, 연락처, 지역 정보를 수집하며 상담 완료 후 안전하게 파기합니다.
+            </span>
+          </label>
+
+          <div id="formError" class="form-error">필수 항목을 입력해 주세요.</div>
+
+          <button type="submit" class="btn-primary-cta">
+            <span>무료 견적 및 예약 신청 완료하기</span>
+          </button>
+
+          <div class="sub-cta-row">
+            <a href="tel:010-8293-4151" class="btn-sub-dark">📞 전화 상담 연결</a>
+            <a id="directSmsLink" href="https://pf.kakao.com/_xhSJCX/chat" target="_blank" rel="noopener" class="btn-sub-light" style="background:#FEE500;color:#191919;">💬 카톡으로 상담하기</a>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 6. 푸터 -->
+    <footer class="site-footer">
+      <a href="https://blog.naver.com/jesoon0917" target="_blank" rel="noopener noreferrer" class="footer-naver-link">
+        <div class="footer-naver-left">
+          <span class="footer-n-badge">N</span>
+          <span>실제 현장 Before &amp; After 작업사례 확인하세요!</span>
+        </div>
+        <span>↗</span>
+      </a>
+
+      <div class="footer-brand">
+        <div>
+          <strong>블링하우스 (Bling House)</strong>
+          <div style="font-size:11px;color:#94A3B8;">입주청소 · 가전 분해세척 전문</div>
+        </div>
+        <a href="https://blinghouse.kr/" target="_blank" rel="noopener noreferrer" class="footer-home-btn">공식홈 ↗</a>
+      </div>
+
+      <ul class="footer-info">
+        <li><strong>상호:</strong> 블링하우스 (Bling House) | <strong>대표:</strong> 장순제</li>
+        <li><strong>연락처:</strong> <a href="tel:010-8293-4151" style="color:#FFFFFF;text-decoration:underline;">010-8293-4151</a></li>
+        <li><strong>경력·자격:</strong> LG전자 가전세척 협력업체 / 전 LG전자 세척매니저 / 승강기 유지보수 14년 경력 / 소방안전관리자 2급</li>
+        <li><strong>활동 지역:</strong> 수원시 전역(장안구·영통·광교·권선구·팔달구), 동탄, 분당, 경기 광주 등</li>
+      </ul>
+      <p style="font-size:11px;color:#64748B;margin-top:12px;">
+        © Bling House. All rights reserved.
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- 7. 하단 고정(Sticky) 실시간 견적 바 -->
+  <div class="sticky-bar-wrap">
+    <div class="sticky-bar">
+      <div class="sticky-price-area">
+        <div class="sticky-sub" id="stickySub">아파트 · 분양 24평</div>
+        <div class="sticky-total"><span id="stickyTotal" style="font-size:18px;font-weight:900;">324,000</span><span>원</span></div>
+      </div>
+      <div class="sticky-btns">
+        <a href="tel:010-8293-4151" class="btn-sticky-call">전화 상담</a>
+        <a href="#bookingSection" class="btn-sticky-go">견적 접수하기</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. 예약 완료 요약 모달 (alert 미사용) -->
+  <div id="resultModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-check-icon">✓</div>
+      <h3 id="modalTitle" class="modal-title">견적 상담 신청이 완료되었습니다!</h3>
+      <p class="modal-sub">장순제 대표가 확인 후 빠르게 연락드리겠습니다.</p>
+
+      <div id="modalSummary" class="modal-summary"></div>
+
+      <div id="copyFeedback" class="copy-feedback">✓ 견적 내역이 복사되었습니다! 카톡 채팅창에 붙여넣기 하세요.</div>
+
+      <button type="button" id="copyQuoteBtn" class="btn-copy-quote">📋 카톡 전송용 견적 내역 복사하기</button>
+
+      <div class="sub-cta-row">
+        <a id="modalSmsBtn" href="https://pf.kakao.com/_xhSJCX/chat" class="btn-sub-dark" style="background:#FEE500;color:#191919;">💬 카톡으로 바로 보내기</a>
+        <a href="tel:010-8293-4151" class="btn-primary-cta" style="padding:13px 10px;font-size:13px;border-radius:12px;">📞 전화 상담 연결</a>
+      </div>
+
+      <button type="button" id="closeModalBtn" class="modal-close-btn">창 닫기</button>
+    </div>
+  </div>
+
+  <!-- 순수 Vanilla JS 견적 계산 & 인터랙션 로직 -->
+  <script src="https://blinghouse.kr/assets/bh-picker.js?v=2"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      // 상태 객체
+      const state = {
+        houseType: '아파트',
+        pyeong: 24,
+        unitPrice: 12000,     // 12평 초과 1평당 추가
+        minBasePrice: 180000, // 12평 이하 기본요금
+        hasElevator: true,
+        floor: 3, // 엘리베이터 없음 선택 시 기본 3층
+        rooms: {
+          rooms: 3,
+          baths: 2,
+          verandas: 1,
+          utility: 1
+        },
+        roomLimits: {
+          rooms: [0, 6],
+          baths: [1, 4],
+          verandas: [0, 4],
+          utility: [0, 3]
+        },
+        extraStructs: [],
+        paidOpts: [], // 추가금 발생 옵션 (현장 확인 후 금액 안내)
+        appliances: [] // { id, name, price, qty }
+      };
+
+      // DOM 요소
+      const houseBtns = document.querySelectorAll('#houseTypeGroup .choice-btn');
+      const minusPyeongBtn = document.getElementById('minusPyeongBtn');
+      const plusPyeongBtn = document.getElementById('plusPyeongBtn');
+      const pyeongDisplay = document.getElementById('pyeongDisplay');
+      const pyeongSlider = document.getElementById('pyeongSlider');
+      const quickPyeongBtns = document.querySelectorAll('#quickPyeongGroup .btn-quick');
+      const minPriceBadge = document.getElementById('minPriceBadge');
+      const minPriceBadgeText = document.getElementById('minPriceBadgeText');
+
+      const elevBtns = document.querySelectorAll('#elevatorGroup .elev-card');
+      const floorPanel = document.getElementById('floorPanel');
+      const minusFloorBtn = document.getElementById('minusFloorBtn');
+      const plusFloorBtn = document.getElementById('plusFloorBtn');
+      const floorDisplay = document.getElementById('floorDisplay');
+      const floorFeeTag = document.getElementById('floorFeeTag');
+
+      const roomBtns = document.querySelectorAll('.room-btn');
+      const structChips = document.querySelectorAll('#extraStructGroup .struct-chip');
+      
+      // 요약 및 연동 DOM
+      const receiptBaseLabel = document.getElementById('receiptBaseLabel');
+      const receiptBasePrice = document.getElementById('receiptBasePrice');
+      const receiptElevLabel = document.getElementById('receiptElevLabel');
+      const receiptElevPrice = document.getElementById('receiptElevPrice');
+      const receiptStructText = document.getElementById('receiptStructText');
+      const receiptOptPrice = document.getElementById('receiptOptPrice');
+      const receiptTotalPrice = document.getElementById('receiptTotalPrice');
+
+      const formBaseText = document.getElementById('formBaseText');
+      const formElevText = document.getElementById('formElevText');
+      const formStructText = document.getElementById('formStructText');
+      const formOptText = document.getElementById('formOptText');
+      const formTotalText = document.getElementById('formTotalText');
+      const directSmsLink = document.getElementById('directSmsLink');
+
+      const stickySub = document.getElementById('stickySub');
+      const stickyTotal = document.getElementById('stickyTotal');
+
+      // 폼 & 모달 DOM
+      const bookingForm = document.getElementById('bookingForm');
+      const customerName = document.getElementById('customerName');
+      const customerPhone = document.getElementById('customerPhone');
+      const customerRegion = document.getElementById('customerRegion');
+      const hopeDate = document.getElementById('hopeDate');
+      // 날짜 선택기: 오전 9시 시작 고정, 하루 한 집, 일요일 휴무, 구글 캘린더 예약 현황 반영
+      const datePicker = window.BHPicker ? BHPicker.mount({mode:'movein', days:document.getElementById('pickDays'), slots:document.getElementById('pickSlots'), status:document.getElementById('calSt'),
+        onChange:(d)=>{ hopeDate.value = d; formError && formError.classList.remove('is-show'); }}) : null;
+      const customerMemo = document.getElementById('customerMemo');
+      const privacyAgree = document.getElementById('privacyAgree');
+      const formError = document.getElementById('formError');
+
+      const resultModal = document.getElementById('resultModal');
+      const modalSummary = document.getElementById('modalSummary');
+      const copyFeedback = document.getElementById('copyFeedback');
+      const copyQuoteBtn = document.getElementById('copyQuoteBtn');
+      const modalSmsBtn = document.getElementById('modalSmsBtn');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+
+      let latestCopyText = '';
+
+      function formatWon(num) {
+        return Number(num).toLocaleString('ko-KR');
+      }
+
+      // 가전 동시 할인: n번째 대수마다 min(n,3)×10,000원 (1대 1만, 2대 3만, 3대 6만, 4대 9만…)
+      const APPL_CATALOG = [
+        {id:'washer-top',name:'통돌이 세탁기 분해세척',price:80000},
+        {id:'washer-builtin',name:'빌트인 세탁기 9kg 분해세척',price:120000},
+        {id:'washer-drum',name:'드럼세탁기 단독 분해세척',price:130000},
+        {id:'ac-wall',name:'벽걸이 에어컨 분해세척',price:80000},
+        {id:'ac-ceiling',name:'천장형 에어컨 1way 분해세척',price:90000},
+        {id:'dryer',name:'건조기 단독·병렬 분해세척',price:130000},
+        {id:'ac-stand',name:'스탠드 에어컨 분해세척',price:120000},
+        {id:'puri1',name:'LG 퓨리케어 공기청정기 1단',price:60000}
+      ];
+      function applCount() { return state.appliances.reduce((s, a) => s + a.qty, 0); }
+      function applSum() { return state.appliances.reduce((s, a) => s + a.price * a.qty, 0); }
+      function applDisc() { let d = 0; for (let i = 1; i <= applCount(); i++) d += Math.min(i, 3) * 10000; return d; }
+      function applNames(withPrice) {
+        return state.appliances.map((a) => `${a.name}${a.qty > 1 ? ' ×' + a.qty : ''}${withPrice ? '(+' + formatWon(a.price * a.qty) + '원)' : ''}`).join(', ');
+      }
+
+      function getCarryFee() {
+        if (state.hasElevator) return 0;
+        return state.floor >= 3 ? (state.floor - 2) * 10000 : 0;
+      }
+
+      function getPaidText() {
+        return state.paidOpts.length ? state.paidOpts.join(', ') + ' (현장 확인 후 추가금)' : '없음';
+      }
+
+      function getStructSummary() {
+        const base = `방 ${state.rooms.rooms} · 화장실 ${state.rooms.baths} · 베란다 ${state.rooms.verandas} · 다용도실 ${state.rooms.utility}`;
+        if (state.extraStructs.length > 0) {
+          return `${base} / ${state.extraStructs.join(', ')}`;
+        }
+        return base;
+      }
+
+      function updateAll() {
+        const basePrice = state.minBasePrice + Math.max(0, state.pyeong - 12) * state.unitPrice;
+        const isMinApplied = state.pyeong <= 12;
+        const carryFee = getCarryFee();
+        const optSum = applSum();
+        const discAmt = applDisc();
+        const totalPrice = basePrice + carryFee + optSum - discAmt;
+        const structStr = getStructSummary();
+
+        // 평수 UI 동기화
+        pyeongDisplay.textContent = state.pyeong;
+        pyeongSlider.value = state.pyeong;
+
+        quickPyeongBtns.forEach((btn) => {
+          const val = parseInt(btn.dataset.pyeong, 10);
+          const active = (val === 12 && state.pyeong <= 12) || (val === state.pyeong && val > 12);
+          btn.classList.toggle('active', active);
+        });
+
+        if (isMinApplied) {
+          minPriceBadge.classList.add('active-highlight');
+          minPriceBadgeText.textContent = '12평 이하 기본요금 180,000원 적용 중';
+        } else {
+          minPriceBadge.classList.remove('active-highlight');
+          minPriceBadgeText.textContent = `기본 180,000원 + 12평 초과 ${state.pyeong - 12}평 × 12,000원`;
+        }
+
+        // 엘리베이터 / 층수 UI 동기화
+        floorPanel.classList.toggle('is-open', !state.hasElevator);
+        floorDisplay.textContent = state.floor;
+        if (carryFee > 0) {
+          floorFeeTag.textContent = `양중비 +${formatWon(carryFee)}원`;
+          floorFeeTag.classList.remove('free');
+        } else {
+          floorFeeTag.textContent = '1~2층 양중비 0원';
+          floorFeeTag.classList.add('free');
+        }
+
+        // 방/화장실/베란다/다용도실 숫자 동기화
+        document.getElementById('val-rooms').textContent = state.rooms.rooms;
+        document.getElementById('val-baths').textContent = state.rooms.baths;
+        document.getElementById('val-verandas').textContent = state.rooms.verandas;
+        document.getElementById('val-utility').textContent = state.rooms.utility;
+
+        // 실시간 견적 요약서 업데이트
+        const minSuffix = isMinApplied ? ' / 12평 이하 기본요금' : '';
+        receiptBaseLabel.textContent = `기본 입주청소 (${state.houseType} · 분양 ${state.pyeong}평${minSuffix})`;
+        receiptBasePrice.textContent = `${formatWon(basePrice)}원`;
+
+        if (state.hasElevator) {
+          receiptElevLabel.textContent = '양중비 (엘리베이터 있음)';
+          receiptElevPrice.textContent = '0원';
+        } else {
+          receiptElevLabel.textContent = `양중비 (엘리베이터 없음 · ${state.floor}층)`;
+          receiptElevPrice.textContent = carryFee > 0 ? `+${formatWon(carryFee)}원` : '0원';
+        }
+
+        receiptStructText.textContent = structStr;
+        document.getElementById('receiptPaidText').textContent = getPaidText();
+        document.getElementById('formPaidText').textContent = getPaidText();
+        receiptOptPrice.textContent = optSum > 0 ? `+${formatWon(optSum)}원 (${applCount()}대)` : '0원 (선택 안 함)';
+        document.getElementById('receiptDiscRow').style.display = discAmt ? '' : 'none';
+        document.getElementById('receiptDiscPrice').textContent = `-${formatWon(discAmt)}원`;
+        document.getElementById('formDiscRow').style.display = discAmt ? '' : 'none';
+        document.getElementById('formDiscText').textContent = `-${formatWon(discAmt)}원`;
+        receiptTotalPrice.textContent = formatWon(totalPrice);
+
+        // 폼 요약 연동 업데이트
+        formBaseText.textContent = `${state.houseType} · 분양 ${state.pyeong}평${isMinApplied ? ' (12평 이하 기본)' : ''}`;
+        formElevText.textContent = state.hasElevator
+          ? '있음 (0원)'
+          : `없음 · ${state.floor}층 (${carryFee > 0 ? '+' + formatWon(carryFee) + '원' : '0원'})`;
+        formStructText.textContent = structStr;
+        formOptText.textContent = state.appliances.length > 0
+          ? `${applNames(false)} (+${formatWon(optSum)}원)`
+          : '선택 안 함 (0원)';
+        formTotalText.textContent = `${formatWon(totalPrice)}원`;
+
+        // 하단 고정(Sticky) 바 업데이트
+        const extras = [];
+        if (carryFee > 0) extras.push(`양중비`);
+        if (applCount() > 0) extras.push(`가전 ${applCount()}대 할인`);
+        stickySub.textContent = `${state.houseType} · 분양 ${state.pyeong}평${extras.length ? ' + ' + extras.join('·') : ''}`;
+        stickyTotal.textContent = formatWon(totalPrice);
+
+        // 폼 하단 문자 보내기 링크 업데이트
+        const quickSms =
+          `[블링하우스 입주청소 견적문의]\n` +
+          `- 주거형태/평수: ${state.houseType} / 분양 ${state.pyeong}평${minSuffix}\n` +
+          `- 엘리베이터: ${state.hasElevator ? '있음' : `없음(${state.floor}층, 양중비 ${formatWon(carryFee)}원)`}\n` +
+          `- 공간구조: ${structStr}\n` +
+          `- 추가작업: ${getPaidText()}\n` +
+          `- 가전옵션: ${state.appliances.length > 0 ? applNames(false) + ' (파격할인 -' + formatWon(applDisc()) + '원)' : '없음'}\n` +
+          `- 예상총액: ${formatWon(totalPrice)}원\n` +
+          `상담 부탁드립니다.`;
+      }
+
+      // ① 주거 형태 이벤트
+      houseBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          houseBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.houseType = btn.dataset.house;
+          updateAll();
+        });
+      });
+
+      // ② 분양평수 3중 조절 이벤트
+      function setPyeong(val) {
+        const num = parseInt(val, 10);
+        if (isNaN(num)) return;
+        state.pyeong = Math.min(60, Math.max(10, num));
+        updateAll();
+      }
+
+      minusPyeongBtn.addEventListener('click', () => setPyeong(state.pyeong - 1));
+      plusPyeongBtn.addEventListener('click', () => setPyeong(state.pyeong + 1));
+      pyeongSlider.addEventListener('input', (e) => setPyeong(e.target.value));
+      pyeongSlider.addEventListener('change', (e) => setPyeong(e.target.value));
+      quickPyeongBtns.forEach((btn) => {
+        btn.addEventListener('click', () => setPyeong(btn.dataset.pyeong));
+      });
+
+      // ③ 엘리베이터 & 층수 이벤트
+      elevBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          elevBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.hasElevator = btn.dataset.elev === 'yes';
+          updateAll();
+        });
+      });
+
+      function setFloor(val) {
+        state.floor = Math.min(10, Math.max(1, val));
+        updateAll();
+      }
+      minusFloorBtn.addEventListener('click', () => setFloor(state.floor - 1));
+      plusFloorBtn.addEventListener('click', () => setFloor(state.floor + 1));
+
+      // ④ 공간 구조 카운터 & 추가 구조 체크 이벤트
+      roomBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.room;
+          const delta = parseInt(btn.dataset.delta, 10);
+          const [min, max] = state.roomLimits[key];
+          state.rooms[key] = Math.min(max, Math.max(min, state.rooms[key] + delta));
+          updateAll();
+        });
+      });
+
+      structChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const label = chip.dataset.struct;
+          const idx = state.extraStructs.indexOf(label);
+          if (idx > -1) {
+            state.extraStructs.splice(idx, 1);
+            chip.classList.remove('active');
+          } else {
+            state.extraStructs.push(label);
+            chip.classList.add('active');
+          }
+          updateAll();
+        });
+      });
+
+      // 추가 작업 옵션 (추가금 발생) 토글
+      document.querySelectorAll('#paidOptGroup .struct-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const label = chip.dataset.paid;
+          const idx = state.paidOpts.indexOf(label);
+          if (idx > -1) { state.paidOpts.splice(idx, 1); chip.classList.remove('active'); }
+          else { state.paidOpts.push(label); chip.classList.add('active'); }
+          updateAll();
+        });
+      });
+
+      // ⑤ 가전 분해세척 대수 선택 (+/−)
+      (function buildAppliances() {
+        const box = document.getElementById('applianceList');
+        APPL_CATALOG.forEach((it) => {
+          const row = document.createElement('div'); row.className = 'ap-row';
+          const tx = document.createElement('div'); tx.className = 'ap-tx';
+          const nm = document.createElement('b'); nm.textContent = it.name;
+          const pr = document.createElement('span'); pr.textContent = `+${formatWon(it.price)}원`;
+          tx.appendChild(nm); tx.appendChild(pr); row.appendChild(tx);
+          const st = document.createElement('div'); st.className = 'ap-step';
+          const mi = document.createElement('button'); mi.type = 'button'; mi.textContent = '−'; mi.setAttribute('aria-label', it.name + ' 빼기');
+          const q = document.createElement('em'); q.textContent = '0';
+          const pl = document.createElement('button'); pl.type = 'button'; pl.textContent = '+'; pl.setAttribute('aria-label', it.name + ' 추가');
+          const set = (d) => {
+            let a = state.appliances.find((x) => x.id === it.id);
+            if (!a) { a = { id: it.id, name: it.name, price: it.price, qty: 0 }; state.appliances.push(a); }
+            a.qty = Math.max(0, Math.min(9, a.qty + d));
+            if (!a.qty) state.appliances = state.appliances.filter((x) => x.id !== it.id);
+            q.textContent = a.qty; mi.disabled = !a.qty; row.classList.toggle('on', a.qty > 0);
+            updateAll();
+          };
+          mi.onclick = () => set(-1); pl.onclick = () => set(1); mi.disabled = true;
+          st.appendChild(mi); st.appendChild(q); st.appendChild(pl); row.appendChild(st);
+          box.appendChild(row);
+        });
+      })();
+
+      // 연락처 자동 하이픈 포맷팅
+      customerPhone.addEventListener('input', (e) => {
+        const digits = e.target.value.replace(/[^0-9]/g, '').slice(0, 11);
+        if (digits.length < 4) {
+          e.target.value = digits;
+        } else if (digits.length < 8) {
+          e.target.value = `${digits.slice(0, 3)}-${digits.slice(3)}`;
+        } else {
+          e.target.value = `${digits.slice(0, 3)}-${digits.slice(3, 7)}-${digits.slice(7)}`;
+        }
+      });
+
+      // 폼 제출 및 완료 모달 표시
+      bookingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        formError.classList.remove('is-show');
+
+        const nameVal = customerName.value.trim();
+        const phoneVal = customerPhone.value.trim();
+        const regionVal = customerRegion.value.trim();
+        const dateVal = hopeDate.value ? hopeDate.value.replace(/-/g,'.') + ' 오전 9시 시작' : '';
+        const memoVal = customerMemo.value.trim() || '없음';
+
+        if (!dateVal) {
+          formError.textContent = '희망 날짜를 골라 주세요. (회색은 이미 예약된 날이에요)';
+          formError.classList.add('is-show');
+          if (datePicker) datePicker.flag('days');
+          return;
+        }
+        if (!nameVal) {
+          formError.textContent = '고객 성함을 입력해 주세요.';
+          formError.classList.add('is-show');
+          customerName.focus();
+          return;
+        }
+        if (phoneVal && phoneVal.replace(/[^0-9]/g, '').length < 10) {
+          formError.textContent = '연락처를 정확히 입력해 주세요.';
+          formError.classList.add('is-show');
+          customerPhone.focus();
+          return;
+        }
+        if (!regionVal) {
+          formError.textContent = '지역 및 아파트명을 입력해 주세요.';
+          formError.classList.add('is-show');
+          customerRegion.focus();
+          return;
+        }
+        if (!privacyAgree.checked) {
+          formError.textContent = '개인정보 수집·이용에 동의해 주세요.';
+          formError.classList.add('is-show');
+          return;
+        }
+
+        const basePrice = state.minBasePrice + Math.max(0, state.pyeong - 12) * state.unitPrice;
+        const isMinApplied = state.pyeong <= 12;
+        const carryFee = getCarryFee();
+        const optSum = applSum();
+        const discAmt = applDisc();
+        const totalPrice = basePrice + carryFee + optSum - discAmt;
+        const structStr = getStructSummary();
+
+        const elevText = state.hasElevator
+          ? '엘리베이터 있음 (0원)'
+          : `엘리베이터 없음 · ${state.floor}층 (양중비 ${carryFee > 0 ? '+' + formatWon(carryFee) + '원' : '0원'})`;
+        const optText = state.appliances.length > 0
+          ? `${applNames(true)} / 파격할인 -${formatWon(discAmt)}원`
+          : '선택 안 함 (0원)';
+
+        modalSummary.innerHTML = `
+          <div class="modal-row"><span class="m-k">고객명 / 연락처</span><span class="m-v">${nameVal}${phoneVal ? ' (' + phoneVal + ')' : ''}</span></div>
+          <div class="modal-row"><span class="m-k">지역 / 희망일</span><span class="m-v">${regionVal} / ${dateVal}</span></div>
+          <div class="modal-row"><span class="m-k">기본 입주청소</span><span class="m-v">${state.houseType} · 분양 ${state.pyeong}평${isMinApplied ? ' (12평 이하 기본)' : ''} (${formatWon(basePrice)}원)</span></div>
+          <div class="modal-row"><span class="m-k">엘리베이터/양중비</span><span class="m-v">${elevText}</span></div>
+          <div class="modal-row"><span class="m-k">공간 구조</span><span class="m-v">${structStr}</span></div>
+          <div class="modal-row"><span class="m-k">가전 분해세척</span><span class="m-v">${optText}</span></div>
+          <div class="modal-row"><span class="m-k">요청사항</span><span class="m-v">${memoVal}</span></div>
+          <div class="modal-total-row">
+            <span>최종 예상 견적 금액</span>
+            <span class="m-price">${formatWon(totalPrice)}원</span>
+          </div>
+        `;
+
+        latestCopyText =
+          `[블링하우스 입주청소 견적 신청]\n` +
+          `■ 성함: ${nameVal}\n` +
+          `■ 연락처: ${phoneVal || '카톡으로 회신'}\n` +
+          `■ 지역/아파트: ${regionVal}\n` +
+          `■ 희망날짜: ${dateVal}\n` +
+          `■ 기본청소: ${state.houseType} / 분양 ${state.pyeong}평${isMinApplied ? ' (12평 이하 기본요금)' : ''} - ${formatWon(basePrice)}원\n` +
+          `■ 엘리베이터: ${elevText}\n` +
+          `■ 공간구조: ${structStr}\n` +
+          `■ 추가작업: ${getPaidText()}\n` +
+          `■ 가전옵션: ${optText}\n` +
+          `■ 요청사항: ${memoVal}\n` +
+          `■ 최종 예상견적: ${formatWon(totalPrice)}원\n` +
+          `(대표 직통상담: 010-8293-4151)`;
+
+        modalSmsBtn.dataset.kakao = '1';
+        copyFeedback.classList.remove('is-show');
+        resultModal.classList.add('is-open');
+      });
+
+      // 카톡으로 보내기: 견적 복사 후 카톡 채널로 이동
+      modalSmsBtn.addEventListener('click', (e) => {
+        if (!modalSmsBtn.dataset.kakao) return;
+        e.preventDefault();
+        const go = () => { copyFeedback.textContent = '✓ 견적이 복사됐어요! 카톡 채팅창에 붙여넣어 주세요.'; copyFeedback.classList.add('is-show'); setTimeout(() => { location.href = 'https://pf.kakao.com/_xhSJCX/chat'; }, 900); };
+        try { navigator.clipboard.writeText(latestCopyText).then(go, () => { location.href = 'https://pf.kakao.com/_xhSJCX/chat'; }); }
+        catch (err) { location.href = 'https://pf.kakao.com/_xhSJCX/chat'; }
+      });
+
+      // 복사 버튼 (Clipboard API + execCommand 폴백)
+      copyQuoteBtn.addEventListener('click', () => {
+        const onSuccess = () => {
+          copyFeedback.textContent = '✓ 견적 내역이 복사되었습니다! 카톡 채팅창에 붙여넣기 하세요.';
+          copyFeedback.classList.add('is-show');
+        };
+
+        const fallbackCopy = () => {
+          const ta = document.createElement('textarea');
+          ta.value = latestCopyText;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            onSuccess();
+          } catch (err) {
+            copyFeedback.textContent = '복사에 실패했습니다. 아래 카톡 버튼으로 채팅방에서 직접 문의해 주세요.';
+            copyFeedback.classList.add('is-show');
+          }
+          document.body.removeChild(ta);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(latestCopyText).then(onSuccess).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      });
+
+      // 모달 닫기
+      function closeModal() {
+        resultModal.classList.remove('is-open');
+      }
+      closeModalBtn.addEventListener('click', closeModal);
+      resultModal.addEventListener('click', (e) => {
+        if (e.target === resultModal) closeModal();
+      });
+
+      // 초기 렌더링
+      updateAll();
+    })();
+  </script>
+</body>
+</html>
