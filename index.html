@@ -820,6 +820,21 @@
       white-space: nowrap;
     }
 
+
+    /* 가전 동시 할인 · 대수 선택 */
+    .deal-banner{margin:10px 0 12px;background:linear-gradient(90deg,#FF6B00,#FF3D3D);color:#fff;border-radius:14px;padding:12px 14px;font-size:15px;font-weight:800;line-height:1.4}
+    .deal-banner b{font-size:18px;color:#FFE066}
+    .deal-banner small{display:block;font-size:12px;font-weight:700;opacity:.95;margin-top:3px}
+    .ap-row{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #E2E8F0;border-radius:14px;padding:11px 12px}
+    .ap-row.on{border-color:#2563EB;background:#EFF5FF}
+    .ap-row .ap-tx{flex:1;min-width:0}
+    .ap-row .ap-tx b{display:block;font-size:14.5px;color:#0F172A}
+    .ap-row .ap-tx span{font-size:13px;font-weight:800;color:#2563EB}
+    .ap-step{display:flex;align-items:center;gap:6px}
+    .ap-step button{width:34px;height:34px;border-radius:10px;border:1.5px solid #CBD5E1;background:#fff;font-size:18px;font-weight:800;color:#0F2958;cursor:pointer}
+    .ap-step button:disabled{opacity:.35;cursor:default}
+    .ap-step em{font-style:normal;min-width:20px;text-align:center;font-weight:900;font-size:16px}
+    .r-val.disc{color:#FF3D3D;font-weight:900}
     .appliance-notice {
       margin-top: 12px;
       background: #FFFBEB;
@@ -1846,50 +1861,10 @@
             가전 세척이 필요 없으시면 선택하지 않고 바로 예약하실 수 있습니다. 함께 신청 시 <strong>LG전자 가전세척 협력업체</strong>가 당일 원스톱으로 분해세척합니다.
           </p>
 
-          <div class="appliance-list" id="applianceList">
-            <button type="button" class="appliance-item" data-id="washer-top" data-name="통돌이 세탁기 분해세척" data-price="80000">
-              <div class="appliance-left">
-                <span class="check-dot">✓</span>
-                <span class="appliance-name">통돌이 세탁기 분해세척</span>
-              </div>
-              <span class="appliance-price">+80,000원</span>
-            </button>
-
-            <button type="button" class="appliance-item" data-id="washer-builtin" data-name="빌트인 세탁기 9kg 분해세척" data-price="120000">
-              <div class="appliance-left">
-                <span class="check-dot">✓</span>
-                <span class="appliance-name">빌트인 세탁기 9kg 분해세척</span>
-              </div>
-              <span class="appliance-price">+120,000원</span>
-            </button>
-
-            <button type="button" class="appliance-item" data-id="washer-drum" data-name="드럼세탁기 단독 분해세척" data-price="130000">
-              <div class="appliance-left">
-                <span class="check-dot">✓</span>
-                <span class="appliance-name">드럼세탁기 단독 분해세척</span>
-              </div>
-              <span class="appliance-price">+130,000원</span>
-            </button>
-
-            <button type="button" class="appliance-item" data-id="ac-wall" data-name="벽걸이 에어컨 분해세척" data-price="80000">
-              <div class="appliance-left">
-                <span class="check-dot">✓</span>
-                <span class="appliance-name">벽걸이 에어컨 분해세척</span>
-              </div>
-              <span class="appliance-price">+80,000원</span>
-            </button>
-
-            <button type="button" class="appliance-item" data-id="ac-ceiling" data-name="천장형 에어컨 1way 분해세척" data-price="90000">
-              <div class="appliance-left">
-                <span class="check-dot">✓</span>
-                <span class="appliance-name">천장형 에어컨 1way 분해세척</span>
-              </div>
-              <span class="appliance-price">+90,000원</span>
-            </button>
-          </div>
-
+          <div class="deal-banner">🔥 입주청소와 함께하면 <b>파격할인가</b><small>1대째 1만원 · 2대째 2만원 · 3대째부터 대당 3만원 할인 (3대 6만원, 4대 9만원…)</small></div>
+          <div class="appliance-list" id="applianceList"></div>
           <div class="appliance-notice">
-            ※ 워시타워 직렬 설치 및 스탠드 에어컨은 현장 사진 확인 후 별도 협의 안내드립니다.
+            ※ 2단 적재·워시타워, 2in1 에어컨은 사진 확인 후 별도 안내드려요. 할인은 대수(같은 제품 여러 대 포함) 기준으로 자동 계산돼요.
           </div>
         </div>
 
@@ -1914,6 +1889,10 @@
           <div class="receipt-row">
             <span class="r-label">가전 분해세척 [선택 옵션]</span>
             <span class="r-val" id="receiptOptPrice">0원</span>
+          </div>
+          <div class="receipt-row" id="receiptDiscRow" style="display:none;">
+            <span class="r-label">🔥 입주+가전 파격할인가</span>
+            <span class="r-val disc" id="receiptDiscPrice">0원</span>
           </div>
           <div class="receipt-total-row">
             <span class="receipt-total-label">최종 예상 견적 금액</span>
@@ -2028,6 +2007,10 @@
             <div class="linked-row">
               <span>가전 선택 옵션</span>
               <span id="formOptText">선택 안 함 (0원)</span>
+            </div>
+            <div class="linked-row" id="formDiscRow" style="display:none;">
+              <span>입주+가전 파격할인</span>
+              <span id="formDiscText" style="color:#FF3D3D;font-weight:800;">0원</span>
             </div>
             <div class="linked-total">
               <span>최종 예상 견적</span>
@@ -2157,7 +2140,7 @@
         },
         extraStructs: [],
         paidOpts: [], // 추가금 발생 옵션 (현장 확인 후 금액 안내)
-        appliances: [] // { id, name, price }
+        appliances: [] // { id, name, price, qty }
       };
 
       // DOM 요소
@@ -2179,8 +2162,7 @@
 
       const roomBtns = document.querySelectorAll('.room-btn');
       const structChips = document.querySelectorAll('#extraStructGroup .struct-chip');
-      const applianceItems = document.querySelectorAll('#applianceList .appliance-item');
-
+      
       // 요약 및 연동 DOM
       const receiptBaseLabel = document.getElementById('receiptBaseLabel');
       const receiptBasePrice = document.getElementById('receiptBasePrice');
@@ -2226,6 +2208,24 @@
         return Number(num).toLocaleString('ko-KR');
       }
 
+      // 가전 동시 할인: n번째 대수마다 min(n,3)×10,000원 (1대 1만, 2대 3만, 3대 6만, 4대 9만…)
+      const APPL_CATALOG = [
+        {id:'washer-top',name:'통돌이 세탁기 분해세척',price:80000},
+        {id:'washer-builtin',name:'빌트인 세탁기 9kg 분해세척',price:120000},
+        {id:'washer-drum',name:'드럼세탁기 단독 분해세척',price:130000},
+        {id:'ac-wall',name:'벽걸이 에어컨 분해세척',price:80000},
+        {id:'ac-ceiling',name:'천장형 에어컨 1way 분해세척',price:90000},
+        {id:'dryer',name:'건조기 단독·병렬 분해세척',price:130000},
+        {id:'ac-stand',name:'스탠드 에어컨 분해세척',price:120000},
+        {id:'puri1',name:'LG 퓨리케어 공기청정기 1단',price:60000}
+      ];
+      function applCount() { return state.appliances.reduce((s, a) => s + a.qty, 0); }
+      function applSum() { return state.appliances.reduce((s, a) => s + a.price * a.qty, 0); }
+      function applDisc() { let d = 0; for (let i = 1; i <= applCount(); i++) d += Math.min(i, 3) * 10000; return d; }
+      function applNames(withPrice) {
+        return state.appliances.map((a) => `${a.name}${a.qty > 1 ? ' ×' + a.qty : ''}${withPrice ? '(+' + formatWon(a.price * a.qty) + '원)' : ''}`).join(', ');
+      }
+
       function getCarryFee() {
         if (state.hasElevator) return 0;
         return state.floor >= 3 ? (state.floor - 2) * 10000 : 0;
@@ -2247,8 +2247,9 @@
         const basePrice = state.minBasePrice + Math.max(0, state.pyeong - 12) * state.unitPrice;
         const isMinApplied = state.pyeong <= 12;
         const carryFee = getCarryFee();
-        const optSum = state.appliances.reduce((sum, item) => sum + item.price, 0);
-        const totalPrice = basePrice + carryFee + optSum;
+        const optSum = applSum();
+        const discAmt = applDisc();
+        const totalPrice = basePrice + carryFee + optSum - discAmt;
         const structStr = getStructSummary();
 
         // 평수 UI 동기화
@@ -2302,7 +2303,11 @@
         receiptStructText.textContent = structStr;
         document.getElementById('receiptPaidText').textContent = getPaidText();
         document.getElementById('formPaidText').textContent = getPaidText();
-        receiptOptPrice.textContent = optSum > 0 ? `+${formatWon(optSum)}원 (${state.appliances.length}건)` : '0원 (선택 안 함)';
+        receiptOptPrice.textContent = optSum > 0 ? `+${formatWon(optSum)}원 (${applCount()}대)` : '0원 (선택 안 함)';
+        document.getElementById('receiptDiscRow').style.display = discAmt ? '' : 'none';
+        document.getElementById('receiptDiscPrice').textContent = `-${formatWon(discAmt)}원`;
+        document.getElementById('formDiscRow').style.display = discAmt ? '' : 'none';
+        document.getElementById('formDiscText').textContent = `-${formatWon(discAmt)}원`;
         receiptTotalPrice.textContent = formatWon(totalPrice);
 
         // 폼 요약 연동 업데이트
@@ -2312,14 +2317,14 @@
           : `없음 · ${state.floor}층 (${carryFee > 0 ? '+' + formatWon(carryFee) + '원' : '0원'})`;
         formStructText.textContent = structStr;
         formOptText.textContent = state.appliances.length > 0
-          ? `${state.appliances.map((a) => a.name).join(', ')} (+${formatWon(optSum)}원)`
+          ? `${applNames(false)} (+${formatWon(optSum)}원)`
           : '선택 안 함 (0원)';
         formTotalText.textContent = `${formatWon(totalPrice)}원`;
 
         // 하단 고정(Sticky) 바 업데이트
         const extras = [];
         if (carryFee > 0) extras.push(`양중비`);
-        if (state.appliances.length > 0) extras.push(`가전 ${state.appliances.length}건`);
+        if (applCount() > 0) extras.push(`가전 ${applCount()}대 할인`);
         stickySub.textContent = `${state.houseType} · 분양 ${state.pyeong}평${extras.length ? ' + ' + extras.join('·') : ''}`;
         stickyTotal.textContent = formatWon(totalPrice);
 
@@ -2330,7 +2335,7 @@
           `- 엘리베이터: ${state.hasElevator ? '있음' : `없음(${state.floor}층, 양중비 ${formatWon(carryFee)}원)`}\n` +
           `- 공간구조: ${structStr}\n` +
           `- 추가작업: ${getPaidText()}\n` +
-          `- 가전옵션: ${state.appliances.length > 0 ? state.appliances.map((a) => a.name).join(', ') : '없음'}\n` +
+          `- 가전옵션: ${state.appliances.length > 0 ? applNames(false) + ' (파격할인 -' + formatWon(applDisc()) + '원)' : '없음'}\n` +
           `- 예상총액: ${formatWon(totalPrice)}원\n` +
           `상담 부탁드립니다.`;
         directSmsLink.href = `sms:010-8293-4151?body=${encodeURIComponent(quickSms)}`;
@@ -2416,24 +2421,32 @@
         });
       });
 
-      // ⑤ 가전 분해세척 옵션 토글 이벤트
-      applianceItems.forEach((item) => {
-        item.addEventListener('click', () => {
-          const id = item.dataset.id;
-          const name = item.dataset.name;
-          const price = parseInt(item.dataset.price, 10);
-          const idx = state.appliances.findIndex((a) => a.id === id);
-
-          if (idx > -1) {
-            state.appliances.splice(idx, 1);
-            item.classList.remove('selected');
-          } else {
-            state.appliances.push({ id, name, price });
-            item.classList.add('selected');
-          }
-          updateAll();
+      // ⑤ 가전 분해세척 대수 선택 (+/−)
+      (function buildAppliances() {
+        const box = document.getElementById('applianceList');
+        APPL_CATALOG.forEach((it) => {
+          const row = document.createElement('div'); row.className = 'ap-row';
+          const tx = document.createElement('div'); tx.className = 'ap-tx';
+          const nm = document.createElement('b'); nm.textContent = it.name;
+          const pr = document.createElement('span'); pr.textContent = `+${formatWon(it.price)}원`;
+          tx.appendChild(nm); tx.appendChild(pr); row.appendChild(tx);
+          const st = document.createElement('div'); st.className = 'ap-step';
+          const mi = document.createElement('button'); mi.type = 'button'; mi.textContent = '−'; mi.setAttribute('aria-label', it.name + ' 빼기');
+          const q = document.createElement('em'); q.textContent = '0';
+          const pl = document.createElement('button'); pl.type = 'button'; pl.textContent = '+'; pl.setAttribute('aria-label', it.name + ' 추가');
+          const set = (d) => {
+            let a = state.appliances.find((x) => x.id === it.id);
+            if (!a) { a = { id: it.id, name: it.name, price: it.price, qty: 0 }; state.appliances.push(a); }
+            a.qty = Math.max(0, Math.min(9, a.qty + d));
+            if (!a.qty) state.appliances = state.appliances.filter((x) => x.id !== it.id);
+            q.textContent = a.qty; mi.disabled = !a.qty; row.classList.toggle('on', a.qty > 0);
+            updateAll();
+          };
+          mi.onclick = () => set(-1); pl.onclick = () => set(1); mi.disabled = true;
+          st.appendChild(mi); st.appendChild(q); st.appendChild(pl); row.appendChild(st);
+          box.appendChild(row);
         });
-      });
+      })();
 
       // 연락처 자동 하이픈 포맷팅
       customerPhone.addEventListener('input', (e) => {
@@ -2491,15 +2504,16 @@
         const basePrice = state.minBasePrice + Math.max(0, state.pyeong - 12) * state.unitPrice;
         const isMinApplied = state.pyeong <= 12;
         const carryFee = getCarryFee();
-        const optSum = state.appliances.reduce((sum, item) => sum + item.price, 0);
-        const totalPrice = basePrice + carryFee + optSum;
+        const optSum = applSum();
+        const discAmt = applDisc();
+        const totalPrice = basePrice + carryFee + optSum - discAmt;
         const structStr = getStructSummary();
 
         const elevText = state.hasElevator
           ? '엘리베이터 있음 (0원)'
           : `엘리베이터 없음 · ${state.floor}층 (양중비 ${carryFee > 0 ? '+' + formatWon(carryFee) + '원' : '0원'})`;
         const optText = state.appliances.length > 0
-          ? state.appliances.map((a) => `${a.name}(+${formatWon(a.price)}원)`).join(', ')
+          ? `${applNames(true)} / 파격할인 -${formatWon(discAmt)}원`
           : '선택 안 함 (0원)';
 
         modalSummary.innerHTML = `
