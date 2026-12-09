@@ -1641,19 +1641,10 @@
       </p>
 
       <!-- 실시간 견적 계산기 카드 -->
-      <div id="calculator" class="calc-card">
-        <div class="calc-header">
-          <div class="calc-header-left">
-            <span class="tag-10sec">10초</span>
-            <h2 class="calc-title">실시간 예상 견적 계산기</h2>
-          </div>
-          <span class="tag-basis">분양평수 기준</span>
-        </div>
-
         <!-- ⓪ 예약 정보 (상단 배치) -->
-        <div class="step-block" id="bookingTop">
-          <div class="step-label">
-            <span>예약 정보</span>
+        <div id="bookingTop" class="calc-card" style="margin-bottom:16px;border:2px solid #2563EB;">
+          <div class="step-label" style="margin-bottom:12px;">
+            <span style="font-size:17px;font-weight:900;color:#0F2958;">📋 고객 정보 먼저 적어 주세요</span>
             <span class="sub-note"><span class="req">*</span> 필수 입력</span>
           </div>
           <div class="form-group">
@@ -1678,6 +1669,15 @@
             <div id="pickSlots" style="margin-top:6px;"></div>
           </div>
 
+        </div>
+
+      <div id="calculator" class="calc-card">
+        <div class="calc-header">
+          <div class="calc-header-left">
+            <span class="tag-10sec">10초</span>
+            <h2 class="calc-title">실시간 예상 견적 계산기</h2>
+          </div>
+          <span class="tag-basis">분양평수 기준</span>
         </div>
 
         <!-- ① 주거 형태 선택 (청소유형 완전 삭제, 주거 형태만 선택) -->
@@ -1824,26 +1824,24 @@
           </div>
         </div>
 
-        <!-- ④-2 추가 작업 옵션 (추가금 발생) -->
-        <div class="step-block">
-          <div class="step-label">
-            <span>5. 추가 작업 옵션</span>
-            <span class="sub-note" style="color:#FF6B00;">추가금 발생 · 현장 확인 후 안내</span>
+        <!-- ⑤ 가전 분해세척 [선택 옵션] 구분선 및 별도 박스 -->
+        <div class="option-divider">
+          <span class="option-divider-badge">▼ 아래부터는 [선택 옵션] 사항입니다 ▼</span>
+        </div>
+
+        <div class="appliance-box" style="margin-bottom:14px;">
+          <div class="appliance-box-head">
+            <span class="appliance-tag" style="background:#FF6B00;">[선택 옵션] 추가 작업 (추가금 발생)</span>
+            <span class="appliance-sub">현장 확인 후 금액 안내</span>
           </div>
+          <p class="appliance-desc">필요하신 작업만 눌러 주세요. 사진·현장 확인 후 <strong>추가 금액을 먼저 안내드리고</strong> 진행해요. (예상 금액에는 포함되지 않아요)</p>
           <div class="extra-struct-grid" id="paidOptGroup">
             <button type="button" class="struct-chip" data-paid="추가 붙박이장">+ 추가 붙박이장</button>
             <button type="button" class="struct-chip" data-paid="통베란다">+ 통베란다</button>
             <button type="button" class="struct-chip" data-paid="깊은 곰팡이 제거">+ 깊은 곰팡이 제거</button>
             <button type="button" class="struct-chip" data-paid="프리미엄 컬비">+ 프리미엄 컬비</button>
           </div>
-          <p class="floor-notice" style="margin-top:8px;">※ 선택하신 추가 작업은 사진·현장 확인 후 금액을 먼저 안내드리고 진행해요. (예상 금액에는 포함되지 않아요)</p>
         </div>
-
-        <!-- ⑤ 가전 분해세척 [선택 옵션] 구분선 및 별도 박스 -->
-        <div class="option-divider">
-          <span class="option-divider-badge">▼ 아래부터는 [선택 옵션] 사항입니다 ▼</span>
-        </div>
-
         <div class="appliance-box">
           <div class="appliance-box-head">
             <span class="appliance-tag">[선택 옵션] 가전 분해세척 추가</span>
