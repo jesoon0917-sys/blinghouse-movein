@@ -1668,8 +1668,8 @@
           </div>
 
           <div class="form-group">
-            <label for="customerPhone" class="form-label">연락처 <span class="req">*</span></label>
-            <input type="tel" id="customerPhone" class="form-input" placeholder="010-0000-0000" maxlength="13" required>
+            <label for="customerPhone" class="form-label">연락처 <span style="color:#64748B;font-weight:500;font-size:12px;">(선택 · 적으시면 카톡 상담으로, 비우시면 문자로 보내요)</span></label>
+            <input type="tel" id="customerPhone" class="form-input" placeholder="010-0000-0000" maxlength="13">
           </div>
 
           <div class="form-group">
@@ -2483,7 +2483,7 @@
           customerName.focus();
           return;
         }
-        if (phoneVal.replace(/[^0-9]/g, '').length < 10) {
+        if (phoneVal && phoneVal.replace(/[^0-9]/g, '').length < 10) {
           formError.textContent = '연락처를 정확히 입력해 주세요.';
           formError.classList.add('is-show');
           customerPhone.focus();
@@ -2517,7 +2517,7 @@
           : '선택 안 함 (0원)';
 
         modalSummary.innerHTML = `
-          <div class="modal-row"><span class="m-k">고객명 / 연락처</span><span class="m-v">${nameVal} (${phoneVal})</span></div>
+          <div class="modal-row"><span class="m-k">고객명 / 연락처</span><span class="m-v">${nameVal}${phoneVal ? ' (' + phoneVal + ')' : ''}</span></div>
           <div class="modal-row"><span class="m-k">지역 / 희망일</span><span class="m-v">${regionVal} / ${dateVal}</span></div>
           <div class="modal-row"><span class="m-k">기본 입주청소</span><span class="m-v">${state.houseType} · 분양 ${state.pyeong}평${isMinApplied ? ' (12평 이하 기본)' : ''} (${formatWon(basePrice)}원)</span></div>
           <div class="modal-row"><span class="m-k">엘리베이터/양중비</span><span class="m-v">${elevText}</span></div>
@@ -2533,7 +2533,7 @@
         latestCopyText =
           `[블링하우스 입주청소 견적 신청]\n` +
           `■ 성함: ${nameVal}\n` +
-          `■ 연락처: ${phoneVal}\n` +
+          `■ 연락처: ${phoneVal || '문자 발신 번호로 회신'}\n` +
           `■ 지역/아파트: ${regionVal}\n` +
           `■ 희망날짜: ${dateVal}\n` +
           `■ 기본청소: ${state.houseType} / 분양 ${state.pyeong}평${isMinApplied ? ' (12평 이하 기본요금)' : ''} - ${formatWon(basePrice)}원\n` +
@@ -2545,9 +2545,23 @@
           `■ 최종 예상견적: ${formatWon(totalPrice)}원\n` +
           `(대표 직통상담: 010-8293-4151)`;
 
-        modalSmsBtn.href = `sms:010-8293-4151?body=${encodeURIComponent(latestCopyText)}`;
+        const useKakao = phoneVal.replace(/[^0-9]/g, '').length >= 10;
+        modalSmsBtn.dataset.kakao = useKakao ? '1' : '';
+        modalSmsBtn.textContent = useKakao ? '💬 카톡으로 바로 보내기' : '💬 문자로 바로 보내기';
+        modalSmsBtn.style.background = useKakao ? '#FEE500' : '';
+        modalSmsBtn.style.color = useKakao ? '#191919' : '';
+        modalSmsBtn.href = useKakao ? 'https://pf.kakao.com/_xhSJCX/chat' : `sms:010-8293-4151?body=${encodeURIComponent(latestCopyText)}`;
         copyFeedback.classList.remove('is-show');
         resultModal.classList.add('is-open');
+      });
+
+      // 카톡으로 보내기: 견적 복사 후 카톡 채널로 이동
+      modalSmsBtn.addEventListener('click', (e) => {
+        if (!modalSmsBtn.dataset.kakao) return;
+        e.preventDefault();
+        const go = () => { copyFeedback.textContent = '✓ 견적이 복사됐어요! 카톡 채팅창에 붙여넣어 주세요.'; copyFeedback.classList.add('is-show'); setTimeout(() => { location.href = 'https://pf.kakao.com/_xhSJCX/chat'; }, 900); };
+        try { navigator.clipboard.writeText(latestCopyText).then(go, () => { location.href = 'https://pf.kakao.com/_xhSJCX/chat'; }); }
+        catch (err) { location.href = 'https://pf.kakao.com/_xhSJCX/chat'; }
       });
 
       // 복사 버튼 (Clipboard API + execCommand 폴백)
