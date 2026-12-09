@@ -1650,6 +1650,36 @@
           <span class="tag-basis">분양평수 기준</span>
         </div>
 
+        <!-- ⓪ 예약 정보 (상단 배치) -->
+        <div class="step-block" id="bookingTop">
+          <div class="step-label">
+            <span>예약 정보</span>
+            <span class="sub-note"><span class="req">*</span> 필수 입력</span>
+          </div>
+          <div class="form-group">
+            <label for="customerName" class="form-label">고객 성함 <span class="req">*</span></label>
+            <input type="text" id="customerName" class="form-input" placeholder="예: 홍길동" required>
+          </div>
+
+          <div class="form-group">
+            <label for="customerPhone" class="form-label">연락처 <span class="req">*</span></label>
+            <input type="tel" id="customerPhone" class="form-input" placeholder="010-0000-0000" maxlength="13" required>
+          </div>
+
+          <div class="form-group">
+            <label for="customerRegion" class="form-label">지역 / 아파트명 <span class="req">*</span></label>
+            <input type="text" id="customerRegion" class="form-input" placeholder="예: 수원 장안구 OO아파트" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">희망 날짜 <span class="req">*</span> <small id="calSt" style="color:#64748B;font-weight:500;font-size:12px;"></small></label>
+            <input type="hidden" id="hopeDate">
+            <div id="pickDays"></div>
+            <div id="pickSlots" style="margin-top:6px;"></div>
+          </div>
+
+        </div>
+
         <!-- ① 주거 형태 선택 (청소유형 완전 삭제, 주거 형태만 선택) -->
         <div class="step-block">
           <div class="step-label">
@@ -1794,6 +1824,21 @@
           </div>
         </div>
 
+        <!-- ④-2 추가 작업 옵션 (추가금 발생) -->
+        <div class="step-block">
+          <div class="step-label">
+            <span>5. 추가 작업 옵션</span>
+            <span class="sub-note" style="color:#FF6B00;">추가금 발생 · 현장 확인 후 안내</span>
+          </div>
+          <div class="extra-struct-grid" id="paidOptGroup">
+            <button type="button" class="struct-chip" data-paid="추가 붙박이장">+ 추가 붙박이장</button>
+            <button type="button" class="struct-chip" data-paid="통베란다">+ 통베란다</button>
+            <button type="button" class="struct-chip" data-paid="깊은 곰팡이 제거">+ 깊은 곰팡이 제거</button>
+            <button type="button" class="struct-chip" data-paid="프리미엄 컬비">+ 프리미엄 컬비</button>
+          </div>
+          <p class="floor-notice" style="margin-top:8px;">※ 선택하신 추가 작업은 사진·현장 확인 후 금액을 먼저 안내드리고 진행해요. (예상 금액에는 포함되지 않아요)</p>
+        </div>
+
         <!-- ⑤ 가전 분해세척 [선택 옵션] 구분선 및 별도 박스 -->
         <div class="option-divider">
           <span class="option-divider-badge">▼ 아래부터는 [선택 옵션] 사항입니다 ▼</span>
@@ -1868,6 +1913,10 @@
           <div class="receipt-row">
             <span class="r-label">공간 구조</span>
             <span class="r-val receipt-struct" id="receiptStructText">방 3 · 화장실 2 · 베란다 1 · 다용도실 1</span>
+          </div>
+          <div class="receipt-row">
+            <span class="r-label">추가 작업 옵션</span>
+            <span class="r-val receipt-struct" id="receiptPaidText">없음</span>
           </div>
           <div class="receipt-row">
             <span class="r-label">가전 분해세척 [선택 옵션]</span>
@@ -1980,6 +2029,10 @@
               <span id="formStructText">방 3 · 화장실 2 · 베란다 1 · 다용도실 1</span>
             </div>
             <div class="linked-row">
+              <span>추가 작업 옵션</span>
+              <span id="formPaidText">없음</span>
+            </div>
+            <div class="linked-row">
               <span>가전 선택 옵션</span>
               <span id="formOptText">선택 안 함 (0원)</span>
             </div>
@@ -1987,28 +2040,6 @@
               <span>최종 예상 견적</span>
               <span class="price" id="formTotalText">288,000원</span>
             </div>
-          </div>
-
-          <div class="form-group">
-            <label for="customerName" class="form-label">고객 성함 <span class="req">*</span></label>
-            <input type="text" id="customerName" class="form-input" placeholder="예: 홍길동" required>
-          </div>
-
-          <div class="form-group">
-            <label for="customerPhone" class="form-label">연락처 <span class="req">*</span></label>
-            <input type="tel" id="customerPhone" class="form-input" placeholder="010-0000-0000" maxlength="13" required>
-          </div>
-
-          <div class="form-group">
-            <label for="customerRegion" class="form-label">지역 / 아파트명 <span class="req">*</span></label>
-            <input type="text" id="customerRegion" class="form-input" placeholder="예: 수원 장안구 OO아파트" required>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">희망 날짜 <span class="req">*</span> <small id="calSt" style="color:#64748B;font-weight:500;font-size:12px;"></small></label>
-            <input type="hidden" id="hopeDate">
-            <div id="pickDays"></div>
-            <div id="pickSlots" style="margin-top:6px;"></div>
           </div>
 
           <div class="form-group">
@@ -2132,6 +2163,7 @@
           utility: [0, 3]
         },
         extraStructs: [],
+        paidOpts: [], // 추가금 발생 옵션 (현장 확인 후 금액 안내)
         appliances: [] // { id, name, price }
       };
 
@@ -2206,6 +2238,10 @@
         return state.floor >= 3 ? (state.floor - 2) * 10000 : 0;
       }
 
+      function getPaidText() {
+        return state.paidOpts.length ? state.paidOpts.join(', ') + ' (현장 확인 후 추가금)' : '없음';
+      }
+
       function getStructSummary() {
         const base = `방 ${state.rooms.rooms} · 화장실 ${state.rooms.baths} · 베란다 ${state.rooms.verandas} · 다용도실 ${state.rooms.utility}`;
         if (state.extraStructs.length > 0) {
@@ -2271,6 +2307,8 @@
         }
 
         receiptStructText.textContent = structStr;
+        document.getElementById('receiptPaidText').textContent = getPaidText();
+        document.getElementById('formPaidText').textContent = getPaidText();
         receiptOptPrice.textContent = optSum > 0 ? `+${formatWon(optSum)}원 (${state.appliances.length}건)` : '0원 (선택 안 함)';
         receiptTotalPrice.textContent = formatWon(totalPrice);
 
@@ -2298,6 +2336,7 @@
           `- 주거형태/평수: ${state.houseType} / 분양 ${state.pyeong}평${minSuffix}\n` +
           `- 엘리베이터: ${state.hasElevator ? '있음' : `없음(${state.floor}층, 양중비 ${formatWon(carryFee)}원)`}\n` +
           `- 공간구조: ${structStr}\n` +
+          `- 추가작업: ${getPaidText()}\n` +
           `- 가전옵션: ${state.appliances.length > 0 ? state.appliances.map((a) => a.name).join(', ') : '없음'}\n` +
           `- 예상총액: ${formatWon(totalPrice)}원\n` +
           `상담 부탁드립니다.`;
@@ -2369,6 +2408,17 @@
             state.extraStructs.push(label);
             chip.classList.add('active');
           }
+          updateAll();
+        });
+      });
+
+      // 추가 작업 옵션 (추가금 발생) 토글
+      document.querySelectorAll('#paidOptGroup .struct-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const label = chip.dataset.paid;
+          const idx = state.paidOpts.indexOf(label);
+          if (idx > -1) { state.paidOpts.splice(idx, 1); chip.classList.remove('active'); }
+          else { state.paidOpts.push(label); chip.classList.add('active'); }
           updateAll();
         });
       });
@@ -2482,6 +2532,7 @@
           `■ 기본청소: ${state.houseType} / 분양 ${state.pyeong}평${isMinApplied ? ' (최소 18만원 적용)' : ''} - ${formatWon(basePrice)}원\n` +
           `■ 엘리베이터: ${elevText}\n` +
           `■ 공간구조: ${structStr}\n` +
+          `■ 추가작업: ${getPaidText()}\n` +
           `■ 가전옵션: ${optText}\n` +
           `■ 요청사항: ${memoVal}\n` +
           `■ 최종 예상견적: ${formatWon(totalPrice)}원\n` +
